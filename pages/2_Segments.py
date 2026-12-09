@@ -74,6 +74,9 @@ st.markdown("### What defines each segment")
 for s_id in p["Segment"]:
     with st.expander(f"Segment {s_id}: {p.loc[p.Segment == s_id, 'Distinguished by'].iloc[0]}"):
         t = r.traits[s_id]
-        st.dataframe(t.round(1), hide_index=True, use_container_width=True) if len(t) else st.write("No clearly over-represented category.")
+        if len(t):
+            st.dataframe(t.round(1), hide_index=True, use_container_width=True)
+        else:
+            st.write("No clearly over-represented category.")
 st.download_button("⬇️ Download segment profiles", p.assign(Filters=f.line).to_csv(index=False).encode(),
                    file_name="segments.csv", mime="text/csv")
